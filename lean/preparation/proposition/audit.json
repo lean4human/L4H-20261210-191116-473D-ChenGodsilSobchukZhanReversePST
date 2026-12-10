@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The singleton blocks leave coordinates 5 and 7 unchanged and the blocks exhaust the coordinate range.",
+      "clause": "projection-p",
+      "conclusion": "Every row averages precisely the coordinate block containing its own index, with zeros outside that block.",
+      "definitions": "The blocks {1,3,4}, {2,6}, {5} and {7} have internal entries respectively 1/3, 1/2, 1 and 1.",
+      "dependencies": "Section 1 defines cell projections and page 5 supplies the explicit matrix P for Figure 1.",
+      "hypotheses": "The domain uses the one-based edge coordinates of the explicit P on page 5.",
+      "nonvacuity": "All four blocks are nonempty and every one of the seven indices belongs to a block.",
+      "quantifiers": "The projection acts on all seven coordinates of every edge state for the fixed graph of Figure 1.",
+      "scope_and_credit": "The four paper authors supply this definition. The fixed conjecture uses P as the left reflection factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Edge 4 is fixed by the projection and the other six coordinates belong to three disjoint pairs.",
+      "clause": "projection-q",
+      "conclusion": "The Lean rows average within each pair and vanish across distinct blocks.",
+      "definitions": "The pairs {1,2}, {3,5} and {6,7} have entries 1/2 within each block. The singleton {4} has entry 1.",
+      "dependencies": "The cell projection in §1 and the explicit matrix in §2 determine these entries.",
+      "hypotheses": "The edge order is inherited from Figure 1 and the second projection Q on page 5.",
+      "nonvacuity": "Each averaging block is nonempty and Q acts on the full seven-dimensional space.",
+      "quantifiers": "The projection acts on every complex edge state for the same fixed seven coordinates.",
+      "scope_and_credit": "The original authors supply Q, which gives the right reflection factor of their defined walk.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both factors are unitary involutions because the averaging projections are self-adjoint and idempotent.",
+      "clause": "reflection-product",
+      "conclusion": "On a column input the Q reflection acts first, followed by the P reflection, as prescribed on page 2.",
+      "definitions": "Lean scalar multiplication by 2 and matrix identity 1 give the ordered factors of (2P−I)(2Q−I).",
+      "dependencies": "The product order comes from §1 and uses the two explicit Figure 1 projections from §2.",
+      "hypotheses": "The operands are the two projections from page 5 and the complex 7×7 identity matrix.",
+      "nonvacuity": "The operators are concrete and their product has first column e₆, giving the forward one-step observation.",
+      "quantifiers": "The expression fixes a single seven-dimensional operator acting on each complex column state.",
+      "scope_and_credit": "The reflection product is the walk in the original reverse-transfer conjecture by the four authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The printed sign at that position is positive. The first column of the matrix is e₆.",
+      "clause": "printed-matrix",
+      "conclusion": "The Lean literal equals both printed displays, including positive 1/3 in row 3 and column 5.",
+      "definitions": "The global factor 1/3 scales every entry, including each displayed 3 that becomes 1 in Lean.",
+      "dependencies": "Pages 6 and 26 give the entries directly. The second target conjunct uses this fixed matrix.",
+      "hypotheses": "The same seven edge coordinates and column convention are used as for the defined walk.",
+      "nonvacuity": "The matrix is concretely instantiated with a nonzero first column and its powers act on seven coordinates.",
+      "quantifiers": "The literal fixes all 49 entries of a single 7×7 matrix from the matching displays on pages 6 and 26.",
+      "scope_and_credit": "The original authors print this matrix in the Figure 1 discussion. The manuscript identifies the exclusion for it as a separate check.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The remaining entries agree, including the first columns. Both zeroth powers are identity.",
+      "clause": "matrix-discrepancy",
+      "conclusion": "The reflection product is unitary. The printed matrix has column-2 and column-5 inner product 4/9.",
+      "definitions": "The one-based position (3,5) evaluates to −1/3 for the product and is +1/3 for the literal.",
+      "dependencies": "The prescribed product of the projections fixes the negative sign. The positive sign appears in both PDF displays.",
+      "hypotheses": "Use the same row and column ordering for both matrices and test the displayed matrix by the unit-phase vector equation.",
+      "nonvacuity": "The opposite signs give two distinct matrices to which the same transfer equation can be applied.",
+      "quantifiers": "The comparison covers all 49 positions in the two fixed matrices and identifies one unequal entry.",
+      "scope_and_credit": "The sign comparison is a check of the source definitions. TrureTuring supplies a prior solution to both exclusions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source concerns positive steps. At k=0 the sixth coordinate on the left is 1 and on the right it is 0.",
+      "clause": "time-phase-and-zero",
+      "conclusion": "The transfer equation at indices 5 and 0 is exactly U^k e₆ = γ e₁ in the paper’s coordinates.",
+      "definitions": "Matrix.mulVec evolves the column Pi.single a 1 by the kth power, and γ scales the destination basis column.",
+      "dependencies": "Page 2 supplies the column evolution of unit states. Page 26 supplies the coordinate states and the positive step context.",
+      "hypotheses": "The norm restriction ‖γ‖ = 1 is the unit complex phase condition in both language versions.",
+      "nonvacuity": "The time and phase domains contain k=1 and γ=1, and the two basis states are distinct.",
+      "quantifiers": "Each transfer witness consists of a natural step k and a complex scalar γ, with the target excluding all such witnesses.",
+      "scope_and_credit": "On the unitary walk this is the authors’ perfect transfer question. On the printed matrix it tests the same vector equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero steps cannot move between these distinct edge states. The authors’ 300000-step experiment gives no bound on the conjecture.",
+      "clause": "reverse-exclusions",
+      "conclusion": "The first conjunct excludes reverse transfer for the defined walk. The second excludes the same equality for the printed matrix.",
+      "definitions": "The paper’s source edge 6 and destination edge 1 are respectively Lean indices 5 and 0 in Fin 7.",
+      "dependencies": "The shared transfer definition and both matrix definitions match the pinned upstream claim after unfolding.",
+      "hypotheses": "The graph and matrices are fixed by Figure 1 and its two descriptions. The input state is a column.",
+      "nonvacuity": "The first columns are both e₆, giving the reported one-step forward transfer. The excluded equality concerns the reverse direction.",
+      "quantifiers": "Each of the two fixed matrices has its own negated existential over natural steps and complex unit phases.",
+      "scope_and_credit": "Chen, Godsil, Sobchuk and Zhan proposed the Figure 1 conjecture. The TrureTuring declaration proves it and the printed-matrix check.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "75c7f3ac10fd19d6b2872b5c506b71a99b38d3122b85d964306ca66bdfd09f71",
+  "repository": "lean4human/L4H-20261210-191116-473D-ChenGodsilSobchukZhanReversePST",
+  "reviewer_operation": "site-review-8uisD43STMT-JOMaZCTXn1BlHBplbi94paH2LLcPfP4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "In arXiv:2207.01673v1, §10, page 26, the four authors conjecture that the Figure 1 walk lacks reverse perfect state transfer from e₆ to e₁. The first conjunct captures the whole positive-step conjecture and the automatic zero-step case for distinct edges. Page 2 fixes column evolution and the reflection order, and page 5 fixes both projections. The second conjunct checks the same equation for the matrix printed on pages 6 and 26, accounting for the opposite sign at the one differing entry. The finite experiment supplies context. The conjecture quantifies over every positive step and every unit phase. The general symmetry criterion and the minimum-degree question are independent questions later on page 26.",
+  "source_digest": "a74d523df1d5e4f320cf786c46143adc6112fbb7951404273245ef04dfd0ca86",
+  "target_id": "proposition"
+}

@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P$ average the coordinates within each of $\\{1,3,4\\}$, $\\{2,6\\}$, $\\{5\\}$ and $\\{7\\}$,",
+      "id": "projection-p",
+      "lean_fragment": "noncomputable def chenGodsilSobchukZhanReverseTransferP : Matrix (Fin 7) (Fin 7) ℂ :=\n  !![1/3, 0, 1/3, 1/3, 0, 0, 0;\n     0, 1/2, 0, 0, 0, 1/2, 0;\n     1/3, 0, 1/3, 1/3, 0, 0, 0;\n     1/3, 0, 1/3, 1/3, 0, 0, 0;\n     0, 0, 0, 0, 1, 0, 0;\n     0, 1/2, 0, 0, 0, 1/2, 0;\n     0, 0, 0, 0, 0, 0, 1]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $Q$ average within each of $\\{1,2\\}$, $\\{3,5\\}$, $\\{4\\}$ and $\\{6,7\\}$.",
+      "id": "projection-q",
+      "lean_fragment": "noncomputable def chenGodsilSobchukZhanReverseTransferQ : Matrix (Fin 7) (Fin 7) ℂ :=\n  !![1/2, 1/2, 0, 0, 0, 0, 0;\n     1/2, 1/2, 0, 0, 0, 0, 0;\n     0, 0, 1/2, 0, 1/2, 0, 0;\n     0, 0, 0, 1, 0, 0, 0;\n     0, 0, 1/2, 0, 1/2, 0, 0;\n     0, 0, 0, 0, 0, 1/2, 1/2;\n     0, 0, 0, 0, 0, 1/2, 1/2]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $U_{\\mathrm{def}}=(2P-I)(2Q-I)$, where $I$ is the identity matrix.",
+      "id": "reflection-product",
+      "lean_fragment": "noncomputable def chenGodsilSobchukZhanReverseTransferUdef : Matrix (Fin 7) (Fin 7) ℂ := (2 • chenGodsilSobchukZhanReverseTransferP - 1) * (2 • chenGodsilSobchukZhanReverseTransferQ - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$U_{\\mathrm{disp}}=\\frac13\\begin{pmatrix}0&-1&0&2&2&0&0\\\\0&0&0&0&0&0&3\\\\0&2&0&2&1&0&0\\\\0&2&0&-1&2&0&0\\\\0&0&3&0&0&0&0\\\\3&0&0&0&0&0&0\\\\0&0&0&0&0&3&0\\end{pmatrix}.$$",
+      "id": "printed-matrix",
+      "lean_fragment": "noncomputable def chenGodsilSobchukZhanReverseTransferUdisp : Matrix (Fin 7) (Fin 7) ℂ :=\n  !![0, -1/3, 0, 2/3, 2/3, 0, 0;\n     0, 0, 0, 0, 0, 0, 1;\n     0, 2/3, 0, 2/3, 1/3, 0, 0;\n     0, 2/3, 0, -1/3, 2/3, 0, 0;\n     0, 0, 1, 0, 0, 0, 0;\n     1, 0, 0, 0, 0, 0, 0;\n     0, 0, 0, 0, 0, 1, 0]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reflection product and the printed matrix differ only at row $3$, column $5$, with entries $-1/3$ and $+1/3$, respectively. For the nonunitary printed matrix $U_{\\mathrm{disp}}$, the check uses the same unit-phase vector equality.",
+      "id": "matrix-discrepancy",
+      "lean_fragment": "noncomputable def chenGodsilSobchukZhanReverseTransferUdisp : Matrix (Fin 7) (Fin 7) ℂ :=\n  !![0, -1/3, 0, 2/3, 2/3, 0, 0;\n     0, 0, 0, 0, 0, 0, 1;\n     0, 2/3, 0, 2/3, 1/3, 0, 0;\n     0, 2/3, 0, -1/3, 2/3, 0, 0;\n     0, 0, 1, 0, 0, 0, 0;\n     1, 0, 0, 0, 0, 0, 0;\n     0, 0, 0, 0, 0, 1, 0]\n\nnoncomputable def chenGodsilSobchukZhanReverseTransferUdef : Matrix (Fin 7) (Fin 7) ℂ := (2 • chenGodsilSobchukZhanReverseTransferP - 1) * (2 • chenGodsilSobchukZhanReverseTransferQ - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each of these two matrices $U$, the exclusion means that there are no $k\\in\\mathbb N$ and $\\gamma\\in\\mathbb C$ such that $|\\gamma|=1$ and $U^k e_6=\\gamma e_1$.",
+      "id": "time-phase-and-zero",
+      "lean_fragment": "def chenGodsilSobchukZhanReverseTransferPerfectStateTransfer {n : ℕ} (U : Matrix (Fin n) (Fin n) ℂ)\n    (a b : Fin n) : Prop :=\n  ∃ k : ℕ, ∃ γ : ℂ, ‖γ‖ = 1 ∧\n    (U ^ k).mulVec (Pi.single a 1) = γ • Pi.single b 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The authors observe one-step perfect state transfer from $e_1$ to $e_6$ and conjecture that the Figure 1 walk has no perfect state transfer from $e_6$ to $e_1$. Prove the conjecture for $U_{\\mathrm{def}}$. As a separate check of the matrix printed beside the conjecture, prove the same exclusion for $U_{\\mathrm{disp}}$. For each of these two matrices $U$, the exclusion means that there are no $k\\in\\mathbb N$ and $\\gamma\\in\\mathbb C$ such that $|\\gamma|=1$ and $U^k e_6=\\gamma e_1$.",
+      "id": "reverse-exclusions",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ¬ chenGodsilSobchukZhanReverseTransferPerfectStateTransfer chenGodsilSobchukZhanReverseTransferUdef 5 0 ∧\n  ¬ chenGodsilSobchukZhanReverseTransferPerfectStateTransfer chenGodsilSobchukZhanReverseTransferUdisp 5 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-335d9d0f6ab244df317ac15c641179e0302a988b",
+  "reading": {
+    "en": {
+      "contribution": "The first conjunct formalizes the original reverse exclusion for the defined walk. The second checks the same vector equation for the printed matrix.",
+      "credit": "Qiuting Chen, Chris Godsil, Mariia Sobchuk and Hanmeng Zhan proposed the conjecture in §10 of arXiv:2207.01673v1. TrureTuring’s pinned Lean result proves both conjuncts.",
+      "motivation": "Figure 1 has perfect transfer from edge 1 to edge 6 in one step. The authors conjecture that exact reverse transfer never occurs at a positive step.",
+      "statement": "In the seven-dimensional complex edge state space of the bipartite graph in Figure 1, let $e_i$ be the standard basis vector for the paper’s edge coordinate $i\\in\\{1,\\ldots,7\\}$. Let $P$ average the coordinates within each of $\\{1,3,4\\}$, $\\{2,6\\}$, $\\{5\\}$ and $\\{7\\}$, and let $Q$ average within each of $\\{1,2\\}$, $\\{3,5\\}$, $\\{4\\}$ and $\\{6,7\\}$. Define $U_{\\mathrm{def}}=(2P-I)(2Q-I)$, where $I$ is the identity matrix. Write the matrix printed in §§2 and 10 as\n\n$$U_{\\mathrm{disp}}=\\frac13\\begin{pmatrix}0&-1&0&2&2&0&0\\\\0&0&0&0&0&0&3\\\\0&2&0&2&1&0&0\\\\0&2&0&-1&2&0&0\\\\0&0&3&0&0&0&0\\\\3&0&0&0&0&0&0\\\\0&0&0&0&0&3&0\\end{pmatrix}.$$\n\nThe authors observe one-step perfect state transfer from $e_1$ to $e_6$ and conjecture that the Figure 1 walk has no perfect state transfer from $e_6$ to $e_1$. Prove the conjecture for $U_{\\mathrm{def}}$. As a separate check of the matrix printed beside the conjecture, prove the same exclusion for $U_{\\mathrm{disp}}$. For each of these two matrices $U$, the exclusion means that there are no $k\\in\\mathbb N$ and $\\gamma\\in\\mathbb C$ such that $|\\gamma|=1$ and $U^k e_6=\\gamma e_1$.",
+      "title": "Chen–Godsil–Sobchuk–Zhan’s reverse perfect state transfer conjecture for a seven-state bipartite walk"
+    },
+    "zh": {
+      "contribution": "第一合取项形式化反射乘积所定义游走的反向排除。第二合取项用同一向量等式核对第 3 行第 5 列符号相反的印刷矩阵。",
+      "credit": "Qiuting Chen、Chris Godsil、Mariia Sobchuk 与 Hanmeng Zhan 在 arXiv:2207.01673v1 第 26 页提出猜想。所引 TrureTuring 固定 Lean 声明证明两个合取项。",
+      "motivation": "图 1 的二部游走一步将第一条边的坐标态精确送至第六条边。作者猜测任意正整数步都无法实现反向完美转移。",
+      "statement": "在图 1 的二部图上取七维复边状态空间，令 $e_i$ 为原文边坐标 $i\\in\\{1,\\ldots,7\\}$ 对应的标准基向量。令 $P$ 在 $\\{1,3,4\\}$、$\\{2,6\\}$、$\\{5\\}$、$\\{7\\}$ 各块内取坐标平均，令 $Q$ 在 $\\{1,2\\}$、$\\{3,5\\}$、$\\{4\\}$、$\\{6,7\\}$ 各块内取坐标平均。定义 $U_{\\mathrm{def}}=(2P-I)(2Q-I)$，其中 $I$ 为单位矩阵。记原文第 2 节和第 10 节印出的矩阵为\n\n$$U_{\\mathrm{disp}}=\\frac13\\begin{pmatrix}0&-1&0&2&2&0&0\\\\0&0&0&0&0&0&3\\\\0&2&0&2&1&0&0\\\\0&2&0&-1&2&0&0\\\\0&0&3&0&0&0&0\\\\3&0&0&0&0&0&0\\\\0&0&0&0&0&3&0\\end{pmatrix}.$$\n\n作者观察到 $e_1$ 一步完美转移到 $e_6$，并猜测图 1 的游走不存在从 $e_6$ 到 $e_1$ 的完美态转移。对 $U_{\\mathrm{def}}$ 证明该猜想，并对猜想旁印出的 $U_{\\mathrm{disp}}$ 单独核对同一排除结论。对这两个矩阵中的每个 $U$，排除结论是不存在 $k\\in\\mathbb N$ 与 $\\gamma\\in\\mathbb C$ 使得 $|\\gamma|=1$ 且 $U^k e_6=\\gamma e_1$。",
+      "title": "Chen、Godsil、Sobchuk 与 Zhan 的七态二部量子游走反向完美态转移猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-191116-473D-ChenGodsilSobchukZhanReversePST",
+  "review_scope": {
+    "boundary_cases": "Both zeroth powers are identity. The sixth coordinate on the left is 1 and on the right it is 0, so the positive-step claim extends to zero.",
+    "correspondence": {
+      "conclusion": "For each of the two stated matrices there are no natural k and unit complex γ with U^k e₆ = γ e₁.",
+      "correspondence": "The first Lean conjunct captures the whole positive-step conjecture and the automatic case k=0. The second checks the authors’ displayed matrix.",
+      "definitions": "Page 2 fixes column evolution and reflection order. Page 5 fixes the projections. Pages 6 and 26 supply the printed matrix.",
+      "hypotheses": "Use the fixed seven-dimensional complex edge space and require a unit complex phase. Paper edges 6 and 1 are Lean indices 5 and 0.",
+      "reviewer": "site-review-8uisD43STMT-JOMaZCTXn1BlHBplbi94paH2LLcPfP4",
+      "scope": "Section 10 separately asks for a graph criterion for symmetry and asks for existence with minimum degree at least three. The target concerns Figure 1.",
+      "source_statement": "The fourth sentence below the Figure 1 matrix on page 26 conjectures the absence of perfect state transfer from e₆ to e₁."
+    },
+    "dependencies": "The target uses the fixed projections, matrix powers and the complex norm. The proof cites the corresponding unfolded definitions in the pinned TrureTuring module.",
+    "domains": "The edge coordinates are Fin 7 over ℂ. Lean Nat ranges over natural steps, and γ ranges over all complex phases satisfying norm one.",
+    "nonvacuity": "The two coordinate states are distinct and each matrix has first column e₆, witnessing the reported forward transfer in one step.",
+    "preparer": "site-publication-335d9d0f6ab244df317ac15c641179e0302a988b",
+    "reviewer": "site-review-8uisD43STMT-JOMaZCTXn1BlHBplbi94paH2LLcPfP4",
+    "source_sha256": "a74d523df1d5e4f320cf786c46143adc6112fbb7951404273245ef04dfd0ca86",
+    "target_digest": "7bed44566d38128fc596816dab7ce6a04d96d63c7711db335d60ff5038445587"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Qiuting Chen",
+      "Chris Godsil",
+      "Mariia Sobchuk",
+      "Hanmeng Zhan"
+    ],
+    "locator": "§10 “Open questions”, p. 26, first paragraph below the Figure 1 matrix, fourth sentence. “We suspect that there is no perfect state transfer from e₆ to e₁.”",
+    "path": "README.md",
+    "prior_credit": "Qiuting Chen, Chris Godsil, Mariia Sobchuk and Hanmeng Zhan proposed the exclusion of reverse perfect state transfer from e₆ to e₁ for the Figure 1 walk in §10 of arXiv:2207.01673v1. TrureTuring’s cited Lean theorem proves the all-step exclusion for the walk’s reflection product and separately rules out the same unit-phase vector equality for the printed matrix.\n\nQiuting Chen、Chris Godsil、Mariia Sobchuk 与 Hanmeng Zhan 在 arXiv:2207.01673v1 第 10 节提出图 1 的游走不存在从 e₆ 到 e₁ 的完美态转移的猜想。所引 TrureTuring Lean 定理证明了反射乘积在任意步的反向排除，并对印刷矩阵单独证明同一含单位模相位的向量等式不成立。",
+    "revision": "335d9d0f6ab244df317ac15c641179e0302a988b",
+    "sha256": "a74d523df1d5e4f320cf786c46143adc6112fbb7951404273245ef04dfd0ca86"
+  },
+  "source_digest": "a74d523df1d5e4f320cf786c46143adc6112fbb7951404273245ef04dfd0ca86",
+  "sources": {
+    "README.md": {
+      "sha256": "a74d523df1d5e4f320cf786c46143adc6112fbb7951404273245ef04dfd0ca86"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Eigenspace.Basic\nimport Mathlib.Analysis.Complex.Norm\nimport Mathlib.Data.ZMod.Basic\n\nopen Matrix\n\nnoncomputable def chenGodsilSobchukZhanReverseTransferP : Matrix (Fin 7) (Fin 7) ℂ :=\n  !![1/3, 0, 1/3, 1/3, 0, 0, 0;\n     0, 1/2, 0, 0, 0, 1/2, 0;\n     1/3, 0, 1/3, 1/3, 0, 0, 0;\n     1/3, 0, 1/3, 1/3, 0, 0, 0;\n     0, 0, 0, 0, 1, 0, 0;\n     0, 1/2, 0, 0, 0, 1/2, 0;\n     0, 0, 0, 0, 0, 0, 1]\n\nnoncomputable def chenGodsilSobchukZhanReverseTransferQ : Matrix (Fin 7) (Fin 7) ℂ :=\n  !![1/2, 1/2, 0, 0, 0, 0, 0;\n     1/2, 1/2, 0, 0, 0, 0, 0;\n     0, 0, 1/2, 0, 1/2, 0, 0;\n     0, 0, 0, 1, 0, 0, 0;\n     0, 0, 1/2, 0, 1/2, 0, 0;\n     0, 0, 0, 0, 0, 1/2, 1/2;\n     0, 0, 0, 0, 0, 1/2, 1/2]\n\nnoncomputable def chenGodsilSobchukZhanReverseTransferUdisp : Matrix (Fin 7) (Fin 7) ℂ :=\n  !![0, -1/3, 0, 2/3, 2/3, 0, 0;\n     0, 0, 0, 0, 0, 0, 1;\n     0, 2/3, 0, 2/3, 1/3, 0, 0;\n     0, 2/3, 0, -1/3, 2/3, 0, 0;\n     0, 0, 1, 0, 0, 0, 0;\n     1, 0, 0, 0, 0, 0, 0;\n     0, 0, 0, 0, 0, 1, 0]\n\nnoncomputable def chenGodsilSobchukZhanReverseTransferUdef : Matrix (Fin 7) (Fin 7) ℂ := (2 • chenGodsilSobchukZhanReverseTransferP - 1) * (2 • chenGodsilSobchukZhanReverseTransferQ - 1)\n\ndef chenGodsilSobchukZhanReverseTransferPerfectStateTransfer {n : ℕ} (U : Matrix (Fin n) (Fin n) ℂ)\n    (a b : Fin n) : Prop :=\n  ∃ k : ℕ, ∃ γ : ℂ, ‖γ‖ = 1 ∧\n    (U ^ k).mulVec (Pi.single a 1) = γ • Pi.single b 1\n\ndef wishpool_target_prop : Prop :=\n  ¬ chenGodsilSobchukZhanReverseTransferPerfectStateTransfer chenGodsilSobchukZhanReverseTransferUdef 5 0 ∧\n  ¬ chenGodsilSobchukZhanReverseTransferPerfectStateTransfer chenGodsilSobchukZhanReverseTransferUdisp 5 0\n",
+    "state": "preparing",
+    "target_digest": "7bed44566d38128fc596816dab7ce6a04d96d63c7711db335d60ff5038445587"
+  },
+  "target_id": "proposition"
+}
