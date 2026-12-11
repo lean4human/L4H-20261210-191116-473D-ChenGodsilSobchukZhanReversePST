@@ -24,6 +24,30 @@
           "value": "这个猜想考察图 1 的反向转移。该游走一步把 e₁ 送到 e₆。若任意正整数步都不能从 e₆ 完美转移到 e₁，便得到一个完美态转移不对称的例子。形式化还用同一向量等式核对印刷矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "Both zeroth powers are identity. The sixth coordinate on the left is 1 and on the right it is 0, so the positive-step claim extends to zero.",
+        "correspondence": {
+          "conclusion": "For each of the two stated matrices there are no natural k and unit complex γ with U^k e₆ = γ e₁.",
+          "correspondence": "The first Lean conjunct captures the whole positive-step conjecture and the automatic case k=0. The second checks the authors’ displayed matrix.",
+          "definitions": "Page 2 fixes column evolution and reflection order. Page 5 fixes the projections. Pages 6 and 26 supply the printed matrix.",
+          "hypotheses": "Use the fixed seven-dimensional complex edge space and require a unit complex phase. Paper edges 6 and 1 are Lean indices 5 and 0.",
+          "reviewer": "site-review-8uisD43STMT-JOMaZCTXn1BlHBplbi94paH2LLcPfP4",
+          "scope": "Section 10 separately asks for a graph criterion for symmetry and asks for existence with minimum degree at least three. The target concerns Figure 1.",
+          "source_statement": "The fourth sentence below the Figure 1 matrix on page 26 conjectures the absence of perfect state transfer from e₆ to e₁."
+        },
+        "dependencies": "The target uses the fixed projections, matrix powers and the complex norm. The proof cites the corresponding unfolded definitions in the pinned TrureTuring module.",
+        "domains": "The edge coordinates are Fin 7 over ℂ. Lean Nat ranges over natural steps, and γ ranges over all complex phases satisfying norm one.",
+        "evidence": {
+          "audit_sha256": "4221d684f1d9f80a76d72ee53d08e1f718720c4fcb3649746066f8706ec10966",
+          "owner_pull_request": 1,
+          "proposal_sha256": "75c7f3ac10fd19d6b2872b5c506b71a99b38d3122b85d964306ca66bdfd09f71"
+        },
+        "nonvacuity": "The two coordinate states are distinct and each matrix has first column e₆, witnessing the reported forward transfer in one step.",
+        "preparer": "site-publication-335d9d0f6ab244df317ac15c641179e0302a988b",
+        "reviewer": "site-review-8uisD43STMT-JOMaZCTXn1BlHBplbi94paH2LLcPfP4",
+        "source_sha256": "a74d523df1d5e4f320cf786c46143adc6112fbb7951404273245ef04dfd0ca86",
+        "target_digest": "7bed44566d38128fc596816dab7ce6a04d96d63c7711db335d60ff5038445587"
+      },
       "source": {
         "authors": [
           "Qiuting Chen",
@@ -37,7 +61,7 @@
         "revision": "335d9d0f6ab244df317ac15c641179e0302a988b",
         "sha256": "a74d523df1d5e4f320cf786c46143adc6112fbb7951404273245ef04dfd0ca86"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7bed44566d38128fc596816dab7ce6a04d96d63c7711db335d60ff5038445587"
     }
   }
